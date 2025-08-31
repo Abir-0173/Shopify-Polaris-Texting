@@ -1,0 +1,32 @@
+# Learn more about configuring your app at https://shopify.dev/docs/apps/tools/cli/configuration
+
+client_id = "d3da57aaa4feaa19c276a05b80846315"
+name = "testpolaris"
+handle = "testpolaris-2"
+application_url = "https://bright-sh-connected-approval.trycloudflare.com"
+embedded = true
+
+[build]
+include_config_on_deploy = true
+automatically_update_urls_on_dev = true
+
+[webhooks]
+api_version = "2025-07"
+
+  [[webhooks.subscriptions]]
+  topics = [ "app/uninstalled" ]
+  uri = "/webhooks/app/uninstalled"
+
+  [[webhooks.subscriptions]]
+  topics = [ "app/scopes_update" ]
+  uri = "/webhooks/app/scopes_update"
+
+[access_scopes]
+# Learn more at https://shopify.dev/docs/apps/tools/cli/configuration#access_scopes
+scopes = "write_products"
+
+[auth]
+redirect_urls = ["https://bright-sh-connected-approval.trycloudflare.com/auth/callback", "https://bright-sh-connected-approval.trycloudflare.com/auth/shopify/callback", "https://bright-sh-connected-approval.trycloudflare.com/api/auth/callback"]
+
+[pos]
+embedded = false
